@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BACKROOMS — Level 0</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Menu creature background canvas -->
+  <canvas id="menu-canvas"></canvas>
+
+  <!-- Intro: bedroom at night -->
+  <div id="intro-screen" class="hidden">
+    <canvas id="intro-canvas"></canvas>
+    <div id="intro-overlay"></div>
+    <div id="intro-text"></div>
+  </div>
+
+  <div id="blocker">
+    <div id="menu">
+      <h1>BACKROOMS</h1>
+      <p class="subtitle">LEVEL 0 — THE LOBBY</p>
+      <p class="lore">
+        Siz tun o‘rtasida uyqusizlikdan qiynalasiz...<br />
+        Krovatga yotib, ko‘zlaringizni yuming...<br />
+        <strong>Lekin qachon ochasiz — bu yer emas.</strong>
+      </p>
+      <ul class="controls" id="controls-list">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — yurish</li>
+        <li><kbd>Sichqoncha</kbd> — qarash</li>
+        <li><kbd>Shift</kbd> — yugurish (charchatadi)</li>
+        <li><kbd>E</kbd> — chiqish eshigini ochish</li>
+        <li><kbd>Esc</kbd> — pauza</li>
+      </ul>
+      <ul class="controls mobile-only" id="controls-mobile">
+        <li>Chap barmoq — yurish (joystik)</li>
+        <li>O'ng barmoq — qarash</li>
+        <li><kbd>▲</kbd> — sakrash</li>
+        <li><kbd>▶</kbd> — yugurish</li>
+        <li><kbd>E</kbd> — chiqish</li>
+      </ul>
+      <p class="hint">Maqsad: yashil chiqish teshigini toping. Entitydan qoching.</p>
+      <button id="startBtn">O'YINNI BOSHLASH</button>
+      <button id="resumeBtn" class="hidden">DAVOM ETISH</button>
+      <p class="warn">Quloqchin tavsiya etiladi (baland ovoz)</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair">+</div>
+    <div id="stamina-wrap">
+      <span>Kuch</span>
+      <div id="stamina-bar"><div id="stamina-fill"></div></div>
+    </div>
+    <div id="sanity-wrap">
+      <span>Aql</span>
+      <div id="sanity-bar"><div id="sanity-fill"></div></div>
+    </div>
+    <div id="message"></div>
+    <div id="proximity"></div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="static"></div>
+
+  <!-- Screamer / jumpscare overlay -->
+  <div id="screamer" class="hidden" aria-hidden="true">
+    <canvas id="screamer-canvas"></canvas>
+    <div id="screamer-flash"></div>
+  </div>
+
+  <div id="death-screen" class="hidden">
+    <h2>Siz topildingiz.</h2>
+    <p>No-clip muvaffaqiyatsiz. Entity sizni topdi.</p>
+    <button id="restartBtn">QAYTA URINISH</button>
+  </div>
+
+  <!-- Win: morning wake-up -->
+  <div id="win-screen" class="hidden">
+    <canvas id="morning-canvas"></canvas>
+    <div id="win-content">
+      <h2>Ertalab bo'ldi...</h2>
+      <p>Siz ko'zingizni ochdingiz. Quyosh nuri derazadan kirib kelmoqda.<br/>Siz backroomsdan qochib chiqdingizmi... yoki hali ham tush ko'ryapsizmi?</p>
+      <button id="winRestartBtn">YANA O'YNASH</button>
+    </div>
+  </div>
+
+  <!-- Mobile touch controls -->
+  <div id="mobile-controls" class="mobile-controls hidden">
+    <div id="joy-zone">
+      <div id="joy-base"></div>
+      <div id="joy-knob"></div>
+    </div>
+    <div id="action-buttons">
+      <button id="btn-interact" class="action-btn small-btn">E</button>
+      <button id="btn-run" class="action-btn">&#9654;</button>
+      <button id="btn-jump" class="action-btn jump-btn">&#9650;</button>
+    </div>
+    <button id="btn-pause" class="pause-btn">&#10074;&#10074;</button>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

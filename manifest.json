@@ -1,0 +1,13 @@
+{
+  "name": "BACKROOMS Level 0",
+  "short_name": "BACKROOMS",
+  "description": "BACKROOMS Level 0 — The Lobby. Horror survival game.",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0a08",
+  "theme_color": "#1a1810",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
